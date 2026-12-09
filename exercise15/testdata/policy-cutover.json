@@ -1,0 +1,26 @@
+{
+  "node": "edge-07",
+  "checks": [
+    {
+      "name": "disk",
+      "type": "disk",
+      "enabled": true,
+      "path": "/",
+      "max_used_percent": 99
+    },
+    {
+      "name": "telephone",
+      "type": "http",
+      "enabled": true,
+      "target": "http://127.0.0.1:9180/health",
+      "timeout_ms": 500
+    },
+    {
+      "name": "upstream-db",
+      "type": "tcp",
+      "enabled": true,
+      "target": "127.0.0.1:9181",
+      "timeout_ms": 500
+    }
+  ]
+}

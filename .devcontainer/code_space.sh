@@ -50,6 +50,7 @@ echo "========================="
 
 echo "Set execute permissions on exercise start scripts"
 chmod +x "$REPO_ROOT"/exercise{4,5,10}/start.sh
+chmod +x "$REPO_ROOT"/exercise15/{start,verify}.sh
 echo "Done."
 echo "========================="
 
@@ -97,6 +98,11 @@ tfupdate --version
 echo "Done installing tfupdate"
 echo "========================="
 
+echo "Pre-build exercise 15 (warms the Go build cache; stdlib only, no downloads)"
+(cd "$REPO_ROOT/exercise15" && go version && go build ./... && go vet ./...)
+echo "Done pre-building exercise 15"
+echo "========================="
+
 echo "Install Ansible Galaxy collections"
 ansible-galaxy collection install -r "$REPO_ROOT/requirements.yaml"
 echo "Done installing Ansible Galaxy collections"
@@ -125,6 +131,7 @@ echo "  Common tools installed. To start a specific exercise:"
 echo "    exercise4:  cd exercise4  && ./start.sh"
 echo "    exercise5:  cd exercise5  && ./start.sh"
 echo "    exercise10: cd exercise10 && ./start.sh"
+echo "    exercise15: cd exercise15 && ./start.sh  (then ./verify.sh)"
 echo "============================================================"
 echo ""
 

@@ -9,6 +9,9 @@ repos:
         exclude: "chart/templates/.*"
       - id: end-of-file-fixer
       - id: trailing-whitespace
+        # Patch files carry significant trailing whitespace (blank context
+        # lines); stripping it corrupts them (exercise15/notes/*.diff).
+        exclude: "\\.diff$"
       - id: check-added-large-files
       - id: check-json
       - id: check-executables-have-shebangs

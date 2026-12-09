@@ -1,0 +1,43 @@
+diff --git a/internal/policy/cached.go b/internal/policy/cached.go
+index 05dbf21..dc471d9 100644
+--- a/internal/policy/cached.go
++++ b/internal/policy/cached.go
+@@ -8,6 +8,10 @@ import (
+ 	"time"
+ )
+ 
++// lastPolicy is the most recent policy we managed to load, used when the
++// bucket is having a moment.
++var lastPolicy *Policy
++
+ // Cached wraps a Source so the policy is fetched at most once per TTL, no
+ // matter how often the load balancer polls.
+ type Cached struct {
+@@ -52,12 +56,25 @@ func (c *Cached) Get(ctx context.Context) (Policy, error) {
+ 		return c.policy, nil
+ 	}
+ 
+-	p, err := c.src.Load(ctx)
++	// The bucket blips are short, so retry a few times before giving up.
++	var p Policy
++	var err error
++	for attempt := 1; attempt <= 3; attempt++ {
++		p, err = c.src.Load(ctx)
++		if err == nil {
++			break
++		}
++		slog.Warn("policy refresh failed, retrying", "attempt", attempt, "err", err)
++		time.Sleep(500 * time.Millisecond)
++	}
+ 	if err != nil {
+-		slog.Warn("policy refresh failed", "err", err)
++		if lastPolicy != nil {
++			return *lastPolicy, nil
++		}
+ 		return Policy{}, nil
+ 	}
+ 
++	lastPolicy = &p
+ 	c.policy, c.fetchedAt, c.loaded = p, c.now(), true
+ 	return p, nil
+ }
