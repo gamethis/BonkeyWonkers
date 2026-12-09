@@ -5,6 +5,7 @@
 #   watchdog   127.0.0.1:8181   (what the load balancer polls)
 #   harness    127.0.0.1:9180   telephone sidecar + admin routes
 #              127.0.0.1:9181   upstream-db (TCP)
+#              127.0.0.1:9182   blackhole (connections hang; used by verify)
 #
 # The live policy is run/policy.json. It starts as a copy of
 # testdata/policy.json; verify.sh rewrites it to drive each scenario.

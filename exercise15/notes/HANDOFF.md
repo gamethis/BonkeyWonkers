@@ -34,9 +34,10 @@ night before I could test it. Apply it from `exercise15/` with
 
 ## Friday — network cutover
 
-The network team's cutover adds a TCP check for `upstream-db`. Their policy
-is already written:
+The network team's cutover adds a TCP check for `upstream-db`. They merged
+the check last week (`internal/check/tcp.go`, unit tests passing) and their
+policy is already written:
 [`testdata/policy-cutover.json`](../testdata/policy-cutover.json).
-The watchdog has no `tcp` check type yet. Change freeze is Thursday.
+Nobody has run it against the real policy yet. Change freeze is Thursday.
 
 `go test ./...` is all green, for whatever that is worth.

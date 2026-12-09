@@ -122,6 +122,7 @@ wiring so the path is secure end to end.
 ## Exercise 15 - Bonkey Watchdog: Incident to Cutover
 
 Pick up a node agent mid-incident: get a new build booting, make a maintenance
-drain actually drain, survive a policy-bucket blip, and add a TCP check in
-time for Friday's cutover — judging a teammate's patch along the way.
+drain actually drain, survive a policy-bucket blip, and get a teammate's TCP
+check working for Friday's cutover — every fix is a few lines; finding it is
+the job.
 [Start Exercise 15 →](./exercise15/README.md)

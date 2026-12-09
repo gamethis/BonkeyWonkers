@@ -151,7 +151,7 @@ expect "upstream-db down" 503
 harness tcp/up
 sleep 0.2
 expect "upstream-db back" 200
-write_policy 99 0 10.255.255.1:9181
+write_policy 99 0 127.0.0.1:9182
 expect "upstream-db blackholed: OUT within the LB timeout" 503
 
 echo "== Act 5: the code is releasable"

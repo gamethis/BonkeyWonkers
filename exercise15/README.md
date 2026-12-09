@@ -27,14 +27,17 @@ This exercise tests your ability to:
 - Find your way around an unfamiliar, multi-package codebase quickly
 - Troubleshoot from symptoms to root cause
 - Put a fix in the layer that owns the behavior
-- Extend a system along the seams it already has
 - Judge someone else's change before you ship it
-- Leave tests that would have caught what you fixed
+
+**Every fix in this exercise is small — a few lines at most.** You are not
+asked to write new features. If you find yourself writing a lot of code,
+step back and re-read the symptom.
 
 > **Not a Go expert?** That is fine. The code is small, every package starts
-> with a comment saying what it owns, and the existing checks are working
-> examples to learn from. `go doc`, the standard library docs, and web search
-> are all fair game. Strong systems reasoning counts for more than syntax.
+> with a comment saying what it owns, and the bugs are about logic and
+> wiring, not language trivia. `go doc`, the standard library docs, and web
+> search are all fair game. Strong systems reasoning counts for more than
+> syntax.
 
 ## The system
 
@@ -45,7 +48,7 @@ load balancer ──────────────────────
                        reads run/policy.json ◀──┤ (cached, 1s TTL)
                                                 │
           telephone sidecar :9180  ◀── http ────┤
-          upstream-db       :9181  ◀── tcp ─────┤ (not supported yet)
+          upstream-db       :9181  ◀── tcp ─────┤ (new for the cutover)
           local disk               ◀── disk ────┘
 ```
 
@@ -118,14 +121,15 @@ A short policy outage must not change what a node reports — and a node that
 has never seen a policy must not report healthy. Decide whether the on-call
 patch should ship, and be ready to say why.
 
-### Step 4 - Add the `tcp` check type
+### Step 4 - Get the cutover check working
 
-Support the `tcp` check used by `testdata/policy-cutover.json`: it passes when
-a TCP connection to `target` opens within `timeout_ms`.
+The network team's `tcp` check is already in the codebase. Find out why the
+cutover policy still does not work, and fix it. A `tcp` check passes when a
+TCP connection to `target` opens within `timeout_ms`.
 
 ### Step 5 - Leave it releasable
 
-`go vet ./...` and `go test ./...` pass, and the tests cover what you changed.
+`go vet ./...` and `go test ./...` still pass.
 
 ## A note on shortcuts
 
@@ -147,11 +151,11 @@ is a legitimate call — say so, and say what the real fix would be.
 By completing this exercise, you will demonstrate:
 
 - Navigating a layered Go service (config, composition root, interfaces)
-- Implementing a precedence rule from a spec in the layer that owns it
-- Failure-mode design: last-known-good vs. fail-closed
-- Extending through an interface and registry, with an injectable dependency
+- Fixing a precedence rule against a spec, in the layer that owns it
+- Failure-mode reasoning: last-known-good vs. fail-closed
+- Tracing wiring (registry) and timeouts through to real network calls
 - Reviewing a plausible change critically before applying it
-- Testing by risk: table-driven tests and fakes at interface boundaries
+- Recognizing when green unit tests do not prove production behavior
 
 ## Exercise 15 Complete
 
