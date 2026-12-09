@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"time"
 
-	"bonkey-watchdog/internal/policy"
+	"bonkey-watcher/internal/policy"
 )
 
 // DefaultTimeout bounds a check when its spec sets no timeout_ms.

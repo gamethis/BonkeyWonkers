@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"time"
 
-	"bonkey-watchdog/internal/policy"
+	"bonkey-watcher/internal/policy"
 )
 
 // HTTPConfig configures NewHTTP.

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"bonkey-watchdog/internal/policy"
+	"bonkey-watcher/internal/policy"
 )
 
 func TestDisk(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 	"net"
 	"time"
 
-	"bonkey-watchdog/internal/policy"
+	"bonkey-watcher/internal/policy"
 )
 
 // DialFunc opens a connection. Tests inject a fake one.

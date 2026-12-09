@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"syscall"
 
-	"bonkey-watchdog/internal/policy"
+	"bonkey-watcher/internal/policy"
 )
 
 // UsageFunc reports how full the filesystem holding path is, in percent.

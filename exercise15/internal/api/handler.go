@@ -11,7 +11,7 @@ import (
 	"log/slog"
 	"net/http"
 
-	"bonkey-watchdog/internal/health"
+	"bonkey-watcher/internal/health"
 )
 
 // Evaluator produces a health report. *health.Evaluator implements it.

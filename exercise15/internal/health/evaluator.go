@@ -10,8 +10,8 @@ import (
 	"errors"
 	"net/http"
 
-	"bonkey-watchdog/internal/check"
-	"bonkey-watchdog/internal/policy"
+	"bonkey-watcher/internal/check"
+	"bonkey-watcher/internal/policy"
 )
 
 // Status values reported per check and for the node as a whole.

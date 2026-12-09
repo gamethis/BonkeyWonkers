@@ -6,7 +6,7 @@ Rough night. Here is where things stand, in the order they happened.
 
 ## 00:40 — the new watchdog build will not start
 
-Rolled the new Bonkey Watchdog build to edge-07 and it died on boot:
+Rolled the new Bonkey Watcher build to edge-07 and it died on boot:
 
 ```text
 ERROR invalid configuration

@@ -119,7 +119,7 @@ IdP's JWKS, hand the upstream a signed identity, and fix Envoy's ext_authz
 wiring so the path is secure end to end.
 [Start Exercise 14 →](./exercise14/README.md)
 
-## Exercise 15 - Bonkey Watchdog: Incident to Cutover
+## Exercise 15 - Bonkey Watcher: Incident to Cutover
 
 Pick up a node agent mid-incident: get a new build booting, make a maintenance
 drain actually drain, survive a policy-bucket blip, and get a teammate's TCP

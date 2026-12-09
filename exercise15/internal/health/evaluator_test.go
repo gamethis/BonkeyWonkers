@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"bonkey-watchdog/internal/check"
-	"bonkey-watchdog/internal/policy"
+	"bonkey-watcher/internal/check"
+	"bonkey-watcher/internal/policy"
 )
 
 // fakeChecker passes or fails as told and records whether it ran.

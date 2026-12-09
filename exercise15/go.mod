@@ -1,3 +1,3 @@
-module bonkey-watchdog
+module bonkey-watcher
 
 go 1.22

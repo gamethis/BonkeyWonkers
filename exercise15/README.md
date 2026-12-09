@@ -1,4 +1,4 @@
-# Exercise 15 - Bonkey Watchdog: Incident to Cutover
+# Exercise 15 - Bonkey Watcher: Incident to Cutover
 
 Back to [Main](../README.md)
 
@@ -6,7 +6,7 @@ Back to [Main](../README.md)
 
 ## Overview
 
-You are picking up a node agent mid-incident. **Bonkey Watchdog** runs on
+You are picking up a node agent mid-incident. **Bonkey Watcher** runs on
 every edge node. The load balancer polls its `GET /api/health`: a `200`
 keeps the node **in rotation**, anything else (or no answer within 1 second)
 takes it **out**. Which checks run is decided by a **policy** that operators

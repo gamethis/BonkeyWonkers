@@ -1,4 +1,4 @@
-// Command bonkeydog is the Bonkey Watchdog node agent.
+// Command bonkeydog is the Bonkey Watcher node agent.
 //
 // It runs on every edge node. The load balancer polls GET /api/health and
 // keeps the node in rotation only while that endpoint returns 200.
@@ -14,8 +14,8 @@ import (
 	"os/signal"
 	"syscall"
 
-	"bonkey-watchdog/internal/app"
-	"bonkey-watchdog/internal/config"
+	"bonkey-watcher/internal/app"
+	"bonkey-watcher/internal/config"
 )
 
 func main() {

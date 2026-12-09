@@ -10,11 +10,11 @@ import (
 	"net/http"
 	"time"
 
-	"bonkey-watchdog/internal/api"
-	"bonkey-watchdog/internal/check"
-	"bonkey-watchdog/internal/config"
-	"bonkey-watchdog/internal/health"
-	"bonkey-watchdog/internal/policy"
+	"bonkey-watcher/internal/api"
+	"bonkey-watcher/internal/check"
+	"bonkey-watcher/internal/config"
+	"bonkey-watcher/internal/health"
+	"bonkey-watcher/internal/policy"
 )
 
 // Run serves the watchdog API until ctx is canceled.
