@@ -30,7 +30,7 @@ exercise15/
 ├── main.go            # the command: reads targets.json, runs checks, prints a summary
 ├── targets.json       # the checks to run
 └── watch/             # the library main.go uses
-    ├── watch.go       # Target, ParseTargets, Validate, Registry, the "file" and "env" checks
+    ├── watch.go       # Target, ParseTargets, Validate, Registry, checks
     ├── run.go         # RunAll (runs the checks) and Summary (counts the results)
     └── watch_test.go  # the tests — DO NOT EDIT
 ```
