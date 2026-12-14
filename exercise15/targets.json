@@ -1,0 +1,6 @@
+[
+  { "name": "go.mod present", "kind": "file", "arg": "go.mod" },
+  { "name": "README present", "kind": "file", "arg": "README.md" },
+  { "name": "HOME set", "kind": "env", "arg": "HOME" },
+  { "name": "PATH set", "kind": "env", "arg": "PATH" }
+]

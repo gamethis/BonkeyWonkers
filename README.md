@@ -119,10 +119,9 @@ IdP's JWKS, hand the upstream a signed identity, and fix Envoy's ext_authz
 wiring so the path is secure end to end.
 [Start Exercise 14 →](./exercise14/README.md)
 
-## Exercise 15 - Bonkey Watcher: Incident to Cutover
+## Exercise 15 - Bonkey Watcher: Fix the Go
 
-Pick up a node agent mid-incident: get a new build booting, make a maintenance
-drain actually drain, survive a policy-bucket blip, and get a teammate's TCP
-check working for Friday's cutover — every fix is a few lines; finding it is
-the job.
+A tiny Go command-line tool and its library, with five small bugs and a failing
+test for each. Find and fix them (a few lines each) to get the tests passing
+and the tool running: maps, errors, receivers, interfaces and goroutines.
 [Start Exercise 15 →](./exercise15/README.md)
